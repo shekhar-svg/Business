@@ -28,9 +28,13 @@
     const companyName = String(company.name || "Company Workspace").trim();
     const topCompany = document.getElementById("tenantTopCompany");
     const footerCompany = document.getElementById("tenantCompanyFooter");
+    const sidebarCompany = document.getElementById("tenantCompanyName");
+    const aboutCompany = document.getElementById("aboutCompanyName");
     if (topCompany) topCompany.textContent = companyName;
     if (footerCompany) footerCompany.textContent = companyName;
-    document.title = companyName + " | Laptop Register | Business Manager";
+    if (sidebarCompany) sidebarCompany.textContent = companyName;
+    if (aboutCompany) aboutCompany.textContent = companyName;
+    document.title = companyName + " | Laptop Inventory | Business Manager";
 
     // Clear only this company's old browser cache, not Supabase auth or any other company.
     const prefix="bmTenant:"+membership.company_id+":";
@@ -54,11 +58,11 @@
     Storage.prototype.setItem=function(key,value){return nativeSet.call(this,mapKey(key),value);};
     Storage.prototype.removeItem=function(key){return nativeRemove.call(this,mapKey(key));};
 
-    say("Opening "+company.name+" private Laptop Register…");
+    say("Opening "+company.name+" private Laptop Inventory…");
     const script=document.createElement("script");
     script.src="Dos_Electronics_App_Updated.js";
     script.onload=()=>{if(status)status.remove();};
-    script.onerror=()=>say("Laptop Register files could not be loaded. Check that Dos_Electronics_App_Updated.js is in the project root.");
+    script.onerror=()=>say("Application files could not be loaded. Check that the main application script is in the project root.");
     document.body.appendChild(script);
   }catch(err){
     console.error("Tenant workspace check failed:",err);
